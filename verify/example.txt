@@ -1,0 +1,9 @@
+旅行默认 15 days, cents: 180000
+闰日尾差 3 days, cents: 10000
+已有超额 2 days, cents: 0
+小于天数 4 days, cents: 2
+同日最大值 1 days, cents: 99999999
+夏令时前后 3 days, cents: 10
+零目标 1 days, cents: 0
+跨三个月 31 days, cents: 3100
+PASS: 8 fixtures; 23 invalid inputs; 31031 combinations; CSV and toggle invariants

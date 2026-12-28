@@ -1,0 +1,18 @@
+Chromium 160.0.8195.19
+PASS 8 exports, date sequence, totals, leap CSV, undo, keyboard, focus, invalidation and dialogs at 1350
+PASS 1350 px; page errors 0, remote requests 0
+PASS 8 exports, date sequence, totals, leap CSV, undo, keyboard, focus, invalidation and dialogs at 390
+PASS 390 px; page errors 0, remote requests 0
+PASS 320 px; page errors 0, remote requests 0
+PASS 360 px; page errors 0, remote requests 0
+PASS 375 px; page errors 0, remote requests 0
+PASS 380 px; page errors 0, remote requests 0
+PASS 414 px; page errors 0, remote requests 0
+PASS 720 px; page errors 0, remote requests 0
+PASS 721 px; page errors 0, remote requests 0
+PASS 768 px; page errors 0, remote requests 0
+PASS 1011 px; page errors 0, remote requests 0
+PASS 1100 px; page errors 0, remote requests 0
+PASS 1161 px; page errors 0, remote requests 0
+PASS 1200 px; page errors 0, remote requests 0
+PASS 1440 px; page errors 0, remote requests 0
