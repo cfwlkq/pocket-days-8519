@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>分袋日历 · 旅行储蓄计划</title>
+<link rel="stylesheet" href="style.css"><script defer src="core.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1 6"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M4 7h3m5 0h8M4 17h8m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18m-13 5h2m4 0h2"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 40 40" width="39" height="39" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#143f36"/><circle cx="24" cy="13" r="7" fill="#fbd079"/><path d="M8 14q12 8 24 0v8c0 13-24 13-24 0Z" fill="#cafd88"/><path d="M13 22q7 6 14 0" stroke="#143f36" stroke-width="2" fill="none" stroke-linecap="round"/></svg>分袋日历<span>POCKET DAYS</span></div>
+<div class="actions"><button id="reset"><svg><use href="#undo"/></svg>恢复示例</button><button id="download"><svg><use href="#export"/></svg>导出 CSV</button></div>
+</div></header>
+<main class="wrap">
+<section class="hero" aria-label="储蓄概览">
+<img src="lake.svg" alt="" class="lake">
+<div class="summary">
+<div class="heading"><span class="trip">旅行储蓄计划</span><span class="period" id="period"></span></div>
+<div class="caption" id="caption">还需存入</div>
+<div class="big" id="remain" aria-live="polite"></div>
+<div class="meterline"><div class="meter"><div id="fill"></div></div><strong id="percent"></strong></div>
+<div class="numbers"><span>累计已存 <b id="balance"></b></span><span>目标 <b id="target"></b></span></div>
+</div>
+</section>
+<div class="layout">
+<section class="card setup">
+<div class="sectionHead"><h2><svg><use href="#tune"/></svg>计划设置</h2><button class="link" id="leap">试试闰日</button></div>
+<form id="settings" novalidate>
+<label>目标金额（元）<span class="currency">¥<input id="goal" inputmode="decimal" value="3000.00" autocomplete="off" aria-label="目标金额（元）"></span></label>
+<label>已有存款（元）<span class="currency">¥<input id="saved" inputmode="decimal" value="1200.00" autocomplete="off" aria-label="已有存款（元）"></span></label>
+<label>开始日期<input id="begin" type="date" min="0001-01-01" max="9999-12-31" value="2028-02-18"></label>
+<label>结束日期<input id="end" type="date" min="0001-01-01" max="9999-12-31" value="2028-03-03"></label>
+<p class="hint">含首尾最多 31 天，余分从第一天起依次分配。</p>
+<p id="error" role="alert" hidden></p>
+<button class="primary" type="submit">生成计划 <svg><use href="#arrow"/></svg></button>
+<button type="button" class="link" id="revert" hidden>放弃更改，返回原计划</button>
+</form>
+</section>
+<section class="card panel" aria-label="每日储蓄">
+<div class="sectionHead"><h2><svg><use href="#calendar"/></svg>每日打卡</h2>
+<div class="view"><button id="gridView" aria-pressed="true"><svg><use href="#calendar"/></svg>日历</button><button id="listView" aria-pressed="false"><svg><use href="#list"/></svg>明细</button></div></div>
+<div id="placeholder" hidden>请检查左侧设置，生成新计划后查看分摊明细。</div>
+<div id="result">
+<div class="navigator"><button id="prev" aria-label="上个月"><svg><use href="#back"/></svg></button><h3 id="month"></h3><button id="next" aria-label="下个月"><svg class="reverse"><use href="#back"/></svg></button><div class="legend"><span>待存</span><span>已存</span></div></div>
+<div id="week" aria-hidden="true"></div><div id="days"></div>
+<div id="dayText" aria-live="polite"></div><div class="resultsBar"><div id="breakdown" role="status"></div><button id="clear" class="link">清除勾选</button></div>
+<p class="hint">点击日期标记已存，再点一次撤销。聚焦后也可按空格或回车。</p>
+</div>
+</section>
+</div>
+<footer><svg><use href="#lock"/></svg>仅在本页试算，不连接银行或发起交易。刷新后记录将清空，请及时导出。</footer>
+</main>
+<dialog id="confirm"><h2 id="question">重新生成计划？</h2><p id="warning"></p><div class="actions"><button id="cancel">取消</button><button id="accept" class="primary">确认清除</button></div></dialog>
+<noscript>此工具需要 JavaScript，请允许后重新打开。</noscript>
+</body></html>
